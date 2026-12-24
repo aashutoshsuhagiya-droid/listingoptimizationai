@@ -12,6 +12,13 @@ const firebaseConfig = {
 // Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 
+// Popup sign-in fails with these codes when the browser or an extension blocks
+// the window; the customer cannot fix that from the page.
+const POPUP_UNAVAILABLE_CODES = new Set([
+  'auth/popup-blocked',
+  'auth/operation-not-supported-in-this-environment'
+]);
+
 // Auth helpers
 const Auth = {
   // Sign up with email and password
@@ -46,12 +53,29 @@ const Auth = {
 
   // Google Sign In
   async signInWithGoogle() {
+    const provider = new firebase.auth.GoogleAuthProvider();
     try {
-      const provider = new firebase.auth.GoogleAuthProvider();
       const userCredential = await firebase.auth().signInWithPopup(provider);
       return { success: true, user: userCredential.user };
     } catch (error) {
-      return { success: false, error: error.message };
+      if (!POPUP_UNAVAILABLE_CODES.has(error?.code)) {
+        return { success: false, error: error.message };
+      }
+      // The browser refused the popup, so sign in with a full-page redirect
+      // instead. That promise only settles when the redirect could not start.
+      const failed = firebase.auth().signInWithRedirect(provider)
+        .then(() => new Promise(() => {}), (redirectError) => redirectError.message);
+      return { success: false, redirecting: true, failed };
+    }
+  },
+
+  // Error from a Google redirect sign-in that returned to this page, if any.
+  async redirectError() {
+    try {
+      await firebase.auth().getRedirectResult();
+      return null;
+    } catch (error) {
+      return error.message;
     }
   },
 

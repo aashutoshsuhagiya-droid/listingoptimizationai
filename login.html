@@ -290,6 +290,12 @@
     document.getElementById('google-signin').addEventListener('click', async () => {
       const result = await Auth.signInWithGoogle();
 
+      if (result.redirecting) {
+        showSuccess('Your browser blocked the Google window. Taking you to Google instead...');
+        result.failed.then(showError);
+        return;
+      }
+
       if (result.success) {
         showSuccess('Login successful! Redirecting...');
         setTimeout(() => {
@@ -301,6 +307,10 @@
     });
 
     // Redirect if already logged in
+    Auth.redirectError().then((message) => {
+      if (message) showError(message);
+    });
+
     Auth.onAuthStateChanged((user) => {
       if (user?.emailVerified && window.location.pathname === '/login.html') {
         window.location.href = '/dashboard.html';

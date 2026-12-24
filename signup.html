@@ -285,6 +285,12 @@
     document.getElementById('google-signup').addEventListener('click', async () => {
       const result = await Auth.signInWithGoogle();
 
+      if (result.redirecting) {
+        showSuccess('Your browser blocked the Google window. Taking you to Google instead...');
+        result.failed.then(showError);
+        return;
+      }
+
       if (result.success) {
         showSuccess('Account created! Redirecting...');
         setTimeout(() => {
@@ -293,6 +299,10 @@
       } else {
         showError(result.error);
       }
+    });
+
+    Auth.redirectError().then((message) => {
+      if (message) showError(message);
     });
 
     Auth.onAuthStateChanged((user) => {
