@@ -14,6 +14,7 @@ const {
   createPreparationProof,
   requiredPreparationProofSecret
 } = require('./_lib/preparation-proof');
+const { errorLogEntry } = require('./_lib/provider-errors');
 
 const MAX_REQUEST_BYTES = 1.8 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 1.25 * 1024 * 1024;
@@ -123,7 +124,7 @@ async function inspectImage(buffer, declaredMimeType) {
     };
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    throw new ApiError(400, 'INVALID_IMAGE', 'The primary product image could not be processed.');
+    throw new ApiError(400, 'INVALID_IMAGE', 'The primary product image could not be processed.', { cause: error });
   }
 }
 
@@ -143,8 +144,8 @@ async function normalizeForSegmentation(buffer) {
       })
       .jpeg({ quality: 95, chromaSubsampling: '4:4:4' })
       .toBuffer();
-  } catch {
-    throw new ApiError(400, 'INVALID_IMAGE', 'The primary product image could not be normalized.');
+  } catch (error) {
+    throw new ApiError(400, 'INVALID_IMAGE', 'The primary product image could not be normalized.', { cause: error });
   }
 }
 
@@ -209,7 +210,7 @@ async function optimizeCutout(buffer) {
     return result;
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    throw new ApiError(502, 'CUTOUT_INVALID_RESPONSE', 'The prepared product cutout could not be normalized.');
+    throw new ApiError(502, 'CUTOUT_INVALID_RESPONSE', 'The prepared product cutout could not be normalized.', { cause: error });
   }
 }
 
@@ -270,12 +271,7 @@ module.exports = async function prepareProduct(request, response) {
       ? error
       : new ApiError(500, 'INTERNAL_ERROR', 'The product image could not be prepared.');
 
-    console.error('prepare-product failed', {
-      requestId,
-      code: safeError.code,
-      status: safeError.status,
-      message: error?.message
-    });
+    console.error('prepare-product failed', errorLogEntry(requestId, safeError, error));
 
     return respond(response, safeError.status, {
       error: safeError.message,

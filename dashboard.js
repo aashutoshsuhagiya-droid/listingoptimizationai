@@ -2050,6 +2050,15 @@
     link.remove();
   }
 
+  function downloadResult(result) {
+    downloadDataUrl(result.image, resultFilename(result));
+    result.downloaded = true;
+  }
+
+  function hasUnsavedWork() {
+    return state.busy || state.results.some((result) => !result.downloaded);
+  }
+
   function openDataImage(dataUrl) {
     try {
       const [metadata, encoded] = dataUrl.split(',');
@@ -2111,7 +2120,7 @@
       download.type = 'button';
       download.className = 'primary';
       download.textContent = 'Download';
-      download.addEventListener('click', () => downloadDataUrl(result.image, resultFilename(result)));
+      download.addEventListener('click', () => downloadResult(result));
       actions.append(view, download);
       footer.append(copy, actions);
       card.append(image, footer);
@@ -2355,7 +2364,9 @@
           ? 'Your approved variant option cards are ready. Verify again against the manufactured SKU before publishing.'
           : 'Your finished images are ready to review and download.'
       );
-      state.results = [...generated];
+      // Keep earlier outputs visible: they are not stored anywhere else, so
+      // dropping them here would lose paid images the customer has not saved.
+      state.results = mergeResults(generated, previousResults);
       state.lastRun.results = [...generated];
       renderResults();
       setRunStatus('complete');
@@ -2439,8 +2450,14 @@
     });
     elements.downloadAll.addEventListener('click', () => {
       state.results.forEach((result, index) => {
-        setTimeout(() => downloadDataUrl(result.image, resultFilename(result)), index * 250);
+        setTimeout(() => downloadResult(result), index * 250);
       });
+    });
+    // Generated images live only in this tab; warn before they are discarded.
+    window.addEventListener('beforeunload', (event) => {
+      if (!hasUnsavedWork()) return;
+      event.preventDefault();
+      event.returnValue = '';
     });
 
     ['product-name', 'product-category', 'product-benefits'].forEach((id) => {

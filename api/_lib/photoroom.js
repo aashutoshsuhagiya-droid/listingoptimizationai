@@ -19,17 +19,33 @@ function configuredEndpoint() {
   return endpoint.toString();
 }
 
-function providerFailure(status) {
+function providerFailure(status, cause) {
+  const options = { cause };
   if (status === 400 || status === 415 || status === 422) {
-    return new ApiError(400, 'CUTOUT_REJECTED', 'The product photo could not be separated from its background. Try a clearer front-facing image.');
+    return new ApiError(400, 'CUTOUT_REJECTED', 'The product photo could not be separated from its background. Try a clearer front-facing image.', options);
   }
   if (status === 429) {
-    return new ApiError(429, 'CUTOUT_RATE_LIMITED', 'The product cutout service is busy. Please wait and try again.');
+    return new ApiError(429, 'CUTOUT_RATE_LIMITED', 'The product cutout service is busy. Please wait and try again.', options);
   }
   if ([401, 402, 403].includes(status)) {
-    return new ApiError(503, 'CUTOUT_SERVICE_NOT_CONFIGURED', 'Product cutout service credentials or billing are not configured.');
+    return new ApiError(503, 'CUTOUT_SERVICE_NOT_CONFIGURED', 'Product cutout service credentials or billing are not configured.', options);
   }
-  return new ApiError(502, 'CUTOUT_FAILED', 'The product cutout service did not complete the image.');
+  return new ApiError(502, 'CUTOUT_FAILED', 'The product cutout service did not complete the image.', options);
+}
+
+// Reads a short excerpt of a provider error body for server logs only.
+async function providerErrorCause(response) {
+  let summary = '';
+  try {
+    const body = await readLimitedResponse(response, 4096);
+    summary = body.toString('utf8').replace(/\s+/g, ' ').trim().slice(0, 300);
+  } catch {
+    // The status code alone is still useful when the body is unreadable.
+  }
+  const cause = new Error(`PhotoRoom responded ${response.status}${summary ? `: ${summary}` : ''}`);
+  cause.name = 'PhotoRoomError';
+  cause.status = response.status;
+  return cause;
 }
 
 async function readLimitedResponse(response, maximumBytes) {
@@ -79,13 +95,16 @@ async function removeBackground({ buffer, mimeType, filename = 'product.jpg' }) 
       signal: AbortSignal.timeout(65_000)
     });
   } catch (error) {
+    if (error instanceof ApiError) throw error;
     if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
-      throw new ApiError(504, 'CUTOUT_TIMEOUT', 'Product cutout preparation timed out. Please try again.');
+      throw new ApiError(504, 'CUTOUT_TIMEOUT', 'Product cutout preparation timed out. Please try again.', { cause: error });
     }
-    throw new ApiError(502, 'CUTOUT_FAILED', 'The product cutout service could not be reached.');
+    throw new ApiError(502, 'CUTOUT_FAILED', 'The product cutout service could not be reached.', { cause: error });
   }
 
-  if (!providerResponse.ok) throw providerFailure(providerResponse.status);
+  if (!providerResponse.ok) {
+    throw providerFailure(providerResponse.status, await providerErrorCause(providerResponse));
+  }
 
   const declaredLength = Number(providerResponse.headers.get('content-length') || 0);
   if (declaredLength > MAX_PROVIDER_RESPONSE_BYTES) {
@@ -97,7 +116,7 @@ async function removeBackground({ buffer, mimeType, filename = 'product.jpg' }) 
     result = await readLimitedResponse(providerResponse, MAX_PROVIDER_RESPONSE_BYTES);
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    throw new ApiError(502, 'CUTOUT_FAILED', 'The product cutout response could not be downloaded.');
+    throw new ApiError(502, 'CUTOUT_FAILED', 'The product cutout response could not be downloaded.', { cause: error });
   }
   if (!result.length || result.length > MAX_PROVIDER_RESPONSE_BYTES) {
     throw new ApiError(502, 'CUTOUT_INVALID_RESPONSE', 'The product cutout service returned an invalid image.');

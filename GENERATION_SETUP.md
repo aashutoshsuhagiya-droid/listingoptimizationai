@@ -93,6 +93,8 @@ npm.cmd run access:set -- customer@example.com grant
 npm.cmd run access:set -- customer@example.com revoke
 ```
 
+A grant takes effect after the customer signs in again. A revoke also revokes the customer's refresh tokens, which signs out every existing session; because the API verifies ID tokens with revocation checks, the old one-hour token stops working immediately instead of keeping the paid claim until it expires. Billing backends that remove `generationAccess` should likewise call `revokeRefreshTokens(uid)`.
+
 ## 5. Add Vercel environment variables
 
 In **Vercel → Project → Settings → Environment Variables**, add:

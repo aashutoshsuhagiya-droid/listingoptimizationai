@@ -6,8 +6,8 @@ const { getAuth } = require('firebase-admin/auth');
 const { FieldValue, getFirestore, Timestamp } = require('firebase-admin/firestore');
 
 class ApiError extends Error {
-  constructor(status, code, message) {
-    super(message);
+  constructor(status, code, message, options) {
+    super(message, options);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
@@ -55,9 +55,14 @@ async function verifyFirebaseUser(request) {
       'auth/user-not-found'
     ]);
     if (invalidTokenCodes.has(error?.code)) {
-      throw new ApiError(401, 'INVALID_AUTH_TOKEN', 'Your session expired. Sign in again.');
+      throw new ApiError(401, 'INVALID_AUTH_TOKEN', 'Your session expired. Sign in again.', { cause: error });
     }
-    throw new ApiError(503, 'AUTH_SERVICE_UNAVAILABLE', 'Authentication could not be verified right now. Please try again.');
+    throw new ApiError(
+      503,
+      'AUTH_SERVICE_UNAVAILABLE',
+      'Authentication could not be verified right now. Please try again.',
+      { cause: error }
+    );
   }
 
   if (process.env.REQUIRE_VERIFIED_EMAIL !== 'false' && decodedToken.email_verified !== true) {

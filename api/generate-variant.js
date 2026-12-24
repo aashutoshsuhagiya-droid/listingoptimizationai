@@ -24,6 +24,10 @@ const {
   inspectPreparedCutout,
   inspectProviderVariant
 } = require('./_lib/variant-images');
+const {
+  errorLogEntry,
+  isOpenAIConfigurationError
+} = require('./_lib/provider-errors');
 
 const MAX_REQUEST_BYTES = 3.75 * 1024 * 1024;
 const MAX_CUTOUT_BYTES = 2.6 * 1024 * 1024;
@@ -104,20 +108,29 @@ function decodeCutout(dataUrl) {
 
 function providerError(error) {
   if (error instanceof ApiError) return error;
+  const options = { cause: error };
+  if (isOpenAIConfigurationError(error)) {
+    return new ApiError(
+      503,
+      'PROVIDER_CONFIGURATION_ERROR',
+      'The variant service is temporarily unavailable because of a server configuration problem. Please try again later.',
+      options
+    );
+  }
   if (error?.status === 429) {
-    return new ApiError(429, 'PROVIDER_RATE_LIMITED', 'The variant service is busy. Please wait and try again.');
+    return new ApiError(429, 'PROVIDER_RATE_LIMITED', 'The variant service is busy. Please wait and try again.', options);
   }
   if (error?.status === 400 || error?.status === 422) {
-    return new ApiError(400, 'VARIANT_REJECTED', 'The variant service could not apply that controlled edit. Review the instruction and try again.');
+    return new ApiError(400, 'VARIANT_REJECTED', 'The variant service could not apply that controlled edit. Review the instruction and try again.', options);
   }
   if (
     error?.name === 'TimeoutError' ||
     error?.name === 'AbortError' ||
     error?.name === 'APIConnectionTimeoutError'
   ) {
-    return new ApiError(504, 'VARIANT_TIMEOUT', 'Variant generation timed out. Please try again.');
+    return new ApiError(504, 'VARIANT_TIMEOUT', 'Variant generation timed out. Please try again.', options);
   }
-  return new ApiError(502, 'VARIANT_GENERATION_FAILED', 'The variant service did not complete the edit. Please try again.');
+  return new ApiError(502, 'VARIANT_GENERATION_FAILED', 'The variant service did not complete the edit. Please try again.', options);
 }
 
 module.exports = async function generateVariant(request, response) {
@@ -213,7 +226,7 @@ module.exports = async function generateVariant(request, response) {
     } catch (error) {
       if (error instanceof VariantImageError) {
         const code = error.code === 'VARIANT_TOO_LARGE' ? 'VARIANT_TOO_LARGE' : 'VARIANT_INVALID_RESPONSE';
-        throw new ApiError(502, code, `${error.message} Please retry.`);
+        throw new ApiError(502, code, `${error.message} Please retry.`, { cause: error });
       }
       throw providerError(error);
     }
@@ -232,12 +245,7 @@ module.exports = async function generateVariant(request, response) {
       ? error
       : new ApiError(500, 'INTERNAL_ERROR', 'The variant request could not be completed.');
 
-    console.error('generate-variant failed', {
-      requestId,
-      code: safeError.code,
-      status: safeError.status,
-      message: error?.message
-    });
+    console.error('generate-variant failed', errorLogEntry(requestId, safeError, error));
 
     return respond(response, safeError.status, {
       error: safeError.message,

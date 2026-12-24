@@ -13,6 +13,10 @@ const {
   buildBackgroundPrompt,
   validateCreativeBrief
 } = require('./_lib/prompt');
+const {
+  errorLogEntry,
+  isOpenAIConfigurationError
+} = require('./_lib/provider-errors');
 
 const MAX_REQUEST_BYTES = 96 * 1024;
 const MAX_BACKGROUND_BYTES = 2_750_000;
@@ -85,16 +89,29 @@ async function imagePayload(result) {
 }
 
 function providerError(error) {
+  const options = { cause: error };
+  if (isOpenAIConfigurationError(error)) {
+    return new ApiError(
+      503,
+      'PROVIDER_CONFIGURATION_ERROR',
+      'The background service is temporarily unavailable because of a server configuration problem. Please try again later.',
+      options
+    );
+  }
   if (error?.status === 429) {
-    return new ApiError(429, 'PROVIDER_RATE_LIMITED', 'The background service is busy. Please wait and try again.');
+    return new ApiError(429, 'PROVIDER_RATE_LIMITED', 'The background service is busy. Please wait and try again.', options);
   }
   if (error?.status === 400 || error?.status === 422) {
-    return new ApiError(400, 'GENERATION_REJECTED', 'The background service could not generate this creative direction. Review the product brief and try again.');
+    return new ApiError(400, 'GENERATION_REJECTED', 'The background service could not generate this creative direction. Review the product brief and try again.', options);
   }
-  if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
-    return new ApiError(504, 'GENERATION_TIMEOUT', 'Background generation timed out. Please try again.');
+  if (
+    error?.name === 'TimeoutError' ||
+    error?.name === 'AbortError' ||
+    error?.name === 'APIConnectionTimeoutError'
+  ) {
+    return new ApiError(504, 'GENERATION_TIMEOUT', 'Background generation timed out. Please try again.', options);
   }
-  return new ApiError(502, 'GENERATION_FAILED', 'The background service did not complete the creative. Please try again.');
+  return new ApiError(502, 'GENERATION_FAILED', 'The background service did not complete the creative. Please try again.', options);
 }
 
 function outputCompression() {
@@ -189,12 +206,7 @@ module.exports = async function generateInfographic(request, response) {
       ? error
       : new ApiError(500, 'INTERNAL_ERROR', 'The generation request could not be completed.');
 
-    console.error('generate-infographic failed', {
-      requestId,
-      code: safeError.code,
-      status: safeError.status,
-      message: error?.message
-    });
+    console.error('generate-infographic failed', errorLogEntry(requestId, safeError, error));
 
     return respond(response, safeError.status, {
       error: safeError.message,

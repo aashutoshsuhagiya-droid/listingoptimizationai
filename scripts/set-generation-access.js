@@ -39,8 +39,18 @@ async function main() {
     generationAccess
   });
 
-  console.log(`${generationAccess ? 'Granted' : 'Revoked'} generation access for ${user.email || user.uid}.`);
-  console.log('The customer must sign out and back in before the new access takes effect.');
+  if (generationAccess) {
+    console.log(`Granted generation access for ${user.email || user.uid}.`);
+    console.log('The customer must sign out and back in before the new access takes effect.');
+    return;
+  }
+
+  // An already-issued ID token keeps the old claim for up to an hour. The API
+  // verifies tokens with checkRevoked, so revoking refresh tokens rejects those
+  // tokens immediately instead of waiting for them to expire.
+  await auth.revokeRefreshTokens(user.uid);
+  console.log(`Revoked generation access for ${user.email || user.uid}.`);
+  console.log('Existing sessions were signed out, so the revocation is effective immediately.');
 }
 
 main().catch((error) => {
