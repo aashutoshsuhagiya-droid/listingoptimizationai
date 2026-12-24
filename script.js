@@ -113,7 +113,18 @@
   function initStats() {
     const grid = $('#stats-grid');
     const numbers = $$('[data-count-to]', grid);
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    // A soft highlight follows the pointer across each card.
+    $$('.stat-card', grid).forEach((card) => card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
+      card.style.setProperty('--my', `${event.clientY - bounds.top}px`);
+    }));
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      grid.classList.add('is-live');
+      return;
+    }
 
     const countUp = (element, delay) => {
       const target = Number(element.dataset.countTo);
@@ -132,6 +143,7 @@
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
+      grid.classList.add('is-live');
       numbers.forEach((number, index) => countUp(number, index * 140));
     }, { threshold: 0.35 });
     observer.observe(grid);
