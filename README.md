@@ -32,7 +32,7 @@ The public pages remain static. The customer generator requires the included Nod
 
 ## Image pipeline
 
-The page now consumes 60 local PNG assets and 11 custom SVG icons instead of CSS-only product mockups. A complete API/offline generation workflow is included:
+The landing page (`index.html`, `landing.css`, `script.js`) draws its example creatives with CSS and inline SVG icons, so it needs no image downloads. `styles.css` still styles the dashboard and auth pages. The API/offline image generation workflow below remains available for producing local assets:
 
 ```powershell
 # Works immediately without API keys
@@ -46,11 +46,10 @@ For live OpenAI or Replicate generation, run `npm install`, copy `.env.example` 
 
 ## Included
 
-- Complete 20-part marketing experience from the supplied brief
+- Complete marketing landing page with a white and blue design system
 - Responsive desktop, tablet, and mobile layouts
-- Variant studio tabs, monthly/yearly pricing, testimonial carousel, video interaction, and mobile menu
-- Custom local logo, generated 50-star US hero flag, and 11 outlined SVG icons
-- Six linked customer video testimonials with local thumbnail previews
-- Fifteen-marketplace selector and a 15-question accessible FAQ accordion
+- Interactive variant studio, animated stat counters, monthly/yearly pricing toggle, product tour, and mobile menu
+- Custom local logo, inline SVG icon set, and CSS-rendered example creatives
+- Fifteen-marketplace list and a grouped 15-question accessible FAQ accordion
 - Idempotent image CLI with dry run, single-ID generation, retries, resume, validation, and offline fallback
 - Accessible landmarks, labels, reduced-motion handling, and semantic content

@@ -144,6 +144,21 @@
     elements.authLoading.hidden = true;
     elements.app.hidden = false;
     document.body.classList.remove('is-auth-loading');
+    applyLandingProductName();
+  }
+
+  // The landing page hero stores a product name; consume it only once the user
+  // is signed in so it survives the redirect through the login page.
+  function applyLandingProductName() {
+    try {
+      const name = sessionStorage.getItem('loai-product-name');
+      if (!name) return;
+      sessionStorage.removeItem('loai-product-name');
+      const field = $('#product-name');
+      if (field && !field.value) field.value = name.slice(0, 80);
+    } catch {
+      // Session storage is optional.
+    }
   }
 
   function initializeAuth() {

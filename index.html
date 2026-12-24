@@ -3,225 +3,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Listing Optimization AI creates high-converting Amazon listing images and A+ content in minutes.">
-  <title>Listing Optimization AI — Creative OS for Amazon Sellers</title>
+  <meta name="description" content="Listing Optimization AI turns real product photos and a verified brief into Amazon listing images, infographics, and A+ content.">
+  <title>Listing Optimization AI — Creative Studio for Amazon Sellers</title>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Figtree:wght@500;600;700&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15 10.5"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v11"/><path d="m3 17 4.5-4.5L12 17l2-2 3 3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="14" rx="2"/><rect x="10" y="9" width="11" height="8" rx="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9 5.5 4h13L20 9M4 9v11h16V9M9 20v-6h6v6"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-7M2 20h20"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+    <symbol id="i-shapes" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5"/><rect x="12" y="12" width="9" height="9" rx="2"/></symbol>
+    <symbol id="i-swoosh" viewBox="0 0 40 24"><path d="M38 6C28 20 14 20 3 12M3 12l7 1M3 12l3-6"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Listing Optimization AI home">
-        <img src="assets/logo_black.svg" alt="Listing Optimization AI">
-      </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Listing Optimization AI home"><img src="assets/logo_black.svg" width="230" height="72" alt="Listing Optimization AI"></a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel"><span></span><span></span><span></span></button>
       <div id="nav-panel" class="nav-panel">
-        <div class="nav-links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#demo">Product tour</a><a href="#faq">FAQs</a></div>
-        <div class="nav-actions"><a href="/login.html">Log in</a><a class="btn btn-outline btn-small" href="#demo">Watch demo</a><a class="btn btn-primary btn-small" href="/dashboard.html">Get Started Free</a></div>
+        <div class="nav-links"><a href="#pricing">Pricing</a><a href="#features">Features</a><a href="#demo">Product tour</a><a href="#faq">FAQs</a></div>
+        <div class="nav-actions"><a class="nav-login" href="/login.html">Login</a><a class="btn btn-soft" href="#demo">Watch demo</a><a class="btn btn-soft" href="/dashboard.html">Get Started Free</a></div>
       </div>
     </nav>
   </header>
 
   <main id="main-content">
-    <!-- 1. Hero -->
-    <section class="hero light-section" id="app">
-      <div class="hero-grid container reveal">
-        <div class="hero-content">
-          <div class="eyebrow"><span></span> Creative intelligence for Amazon sellers</div>
-          <h1>Turn Amazon listings into high-converting product experiences.</h1>
-          <p class="hero-copy">Transform real product photography and a verified product brief into marketplace images, infographics, A+ modules, and reviewed product variants in one controlled workflow.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary hero-cta" href="/dashboard.html">Start free <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline-dark hero-secondary" href="#features">Explore the platform</a>
-          </div>
-          <div class="trust-row" aria-label="Creative workflow safeguards">
-            <div><span class="trust-check" aria-hidden="true">✓</span><p><strong>Product-locked workflow</strong><br>Approve the original cutout before generation.</p></div>
-            <div><span class="trust-check" aria-hidden="true">✓</span><p><strong>Copy stays under your control</strong><br>Only verified claims reach the final creative.</p></div>
-          </div>
-        </div>
-        <div class="hero-product-scene" aria-label="A product listing transformed into coordinated marketplace creatives">
-          <figure class="hero-asset hero-asset-main"><img src="images/gallery/review-1.png" width="800" height="800" alt="Finished sunscreen product main image" fetchpriority="high"></figure>
-          <figure class="hero-asset hero-asset-benefit"><img src="images/gallery/review-2.png" width="800" height="800" alt="Finished sunscreen benefit infographic" fetchpriority="high"></figure>
-          <figure class="hero-asset hero-asset-lifestyle"><img src="images/gallery/review-4.png" width="800" height="800" alt="Finished sunscreen lifestyle creative" fetchpriority="high"></figure>
-          <div class="hero-workflow-chip"><span>Review insights</span><i aria-hidden="true">→</i><span>Approved brief</span><i aria-hidden="true">→</i><strong>Creative set</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Product proof -->
-    <section class="proof-strip light-section" aria-label="Platform capabilities">
-      <div class="container proof-grid">
-        <article><span>01</span><div><strong>Brief-led</strong><p>Turn verified benefits and approved copy into a clear creative direction.</p></div></article>
-        <article><span>02</span><div><strong>Product accurate</strong><p>Keep the approved photographed product layer unchanged in standard infographics.</p></div></article>
-        <article><span>03</span><div><strong>Marketplace ready</strong><p>Review and export polished square, landscape, and portrait JPG assets.</p></div></article>
-      </div>
-    </section>
-
-    <!-- 3. Stats -->
-    <section class="stats dark-section">
-      <div class="container stats-grid reveal">
-        <article><span class="metric-icon">01</span><div><strong>3</strong><p>Source photos<br>per creative project</p></div></article>
-        <article><span class="metric-icon">02</span><div><strong>11</strong><p>Controlled creative<br>directions</p></div></article>
-        <article><span class="metric-icon">03</span><div><strong>2000px</strong><p>High-resolution<br>creative exports</p></div></article>
-      </div>
-    </section>
-
-    <!-- 4. How it works -->
-    <section class="how light-section" id="features">
+    <!-- Hero -->
+    <section class="hero" id="app">
       <div class="container">
-        <div class="section-heading reveal"><p class="overline">FROM PHOTO TO CREATIVE SET</p><h2>A controlled workflow from upload to export</h2><p>Keep the photographed product accurate while you direct the message, format, and final visual.</p></div>
-        <div class="steps-grid">
-          <article class="step-card reveal"><span class="step-no">01</span><span class="step-icon">↑</span><h3>Upload product photos</h3><p>Choose up to three clear source images and set the strongest primary angle.</p><div class="mini-ui asin-ui" role="img" aria-label="Product photo upload interface"><small>PRIMARY PRODUCT PHOTO</small><div><span>front-angle.webp</span><b>1.8 MB</b><i>✓</i></div><em>✓ Ready to prepare</em></div></article>
-          <article class="step-card reveal"><span class="step-no">02</span><span class="step-icon">⌁</span><h3>Approve the product layer</h3><p>Inspect the isolated product before any paid creative generation begins.</p><div class="mini-ui analysis-ui" role="img" aria-label="Product cutout review status"><div class="scan-ring"><span>200%</span></div><div><i style="--w:88%"></i><i style="--w:70%"></i><i style="--w:78%"></i><small>Fidelity review required</small></div></div></article>
-          <article class="step-card reveal"><span class="step-no">03</span><span class="step-icon">✦</span><h3>Direct the creative</h3><p>Add verified copy and choose up to three marketplace-ready concepts.</p><div class="mini-ui tile-ui" role="img" aria-label="Three selected product creative concepts"><span class="tile-product p-orange">MAIN</span><span class="tile-product p-blue">A+</span><span class="tile-product p-green">LIFE</span></div></article>
-          <article class="step-card reveal"><span class="step-no">04</span><span class="step-icon">↓</span><h3>Review and export</h3><p>Inspect the finished set and download high-resolution JPG assets.</p><div class="mini-ui upload-ui" role="img" aria-label="Successful creative export confirmation"><span>✓</span><strong>Ready to download</strong><button type="button" tabindex="-1">Export JPG →</button></div></article>
+        <div class="hero-copy">
+          <h1>Turn product photos into high-converting Amazon images and A+ content.</h1>
+          <p class="lead">Upload real product photography, add a verified brief, and export reviewed marketplace creatives in one controlled workflow.</p>
+          <form class="hero-form" id="hero-form" action="/dashboard.html">
+            <label class="hero-field"><svg class="icon"><use href="#i-sparkle"/></svg><span class="sr-only">Product name</span><input type="text" name="product" id="hero-product" maxlength="80" placeholder="Enter your product name" autocomplete="off"></label>
+            <button class="btn btn-primary" type="submit">Generate</button>
+          </form>
+          <ul class="hero-trust" aria-label="Creative workflow safeguards">
+            <li><svg class="icon"><use href="#i-shield"/></svg>Product-locked workflow: approve the cutout before generation</li>
+            <li><svg class="icon"><use href="#i-type"/></svg>Copy stays under your control: only verified claims are used</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-wall">
+          <div class="hero-col" data-creatives="0,7,4,11" data-loop></div>
+          <div class="hero-col" data-creatives="9,2,13,6" data-loop></div>
+          <div class="hero-col" data-creatives="5,14,1,10" data-loop></div>
+          <div class="hero-col" data-creatives="12,3,15,8" data-loop></div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Reviews -->
-    <section class="reviews light-section">
-      <div class="container split-heading reveal"><div><p class="overline">CUSTOMER LANGUAGE, VERIFIED BY YOU</p><h2>Turn real buyer language into clearer creative direction</h2><p>Bring substantiated customer needs, product benefits, and approved claims into the brief. The studio keeps that copy separate from image generation so every final word remains editable and reviewable.</p><a class="btn btn-primary" href="/dashboard.html">Start a creative set <span>→</span></a></div><div class="reviews-hero-image"><img src="images/reviews-feature.png" width="500" height="350" alt="Example of verified customer language used to inform a product brief" loading="lazy"></div></div>
-      <div class="container image-gallery gallery-eight" aria-label="Generated customer-focused listing examples">
-        <figure class="gallery-card"><img src="images/gallery/review-1.png" width="800" height="800" alt="William & Claire Sunscreen product box and tube studio shot" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-2.png" width="800" height="800" alt="Non-Greasy Gel Formula 60ml feature infographic" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-3.png" width="800" height="800" alt="4X Better Protection than Umbrella beach lifestyle" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-4.png" width="800" height="800" alt="Tropical sand top-down sunscreen lifestyle" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-5.png" width="800" height="800" alt="Our Product vs Others comparison infographic" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-6.png" width="800" height="800" alt="Apply everyday for sun protection usage steps" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-7.png" width="800" height="800" alt="Product tube and retail packaging box dimensions" loading="lazy"></figure>
-        <figure class="gallery-card"><img src="images/gallery/review-8.png" width="800" height="800" alt="All day protection under the sun family lifestyle" loading="lazy"></figure>
+    <!-- Creative types -->
+    <section class="types" aria-labelledby="types-title">
+      <h2 id="types-title" class="reveal">Eleven creative directions, one studio</h2>
+      <div class="marquee reveal">
+        <ul class="marquee-track" id="types-track">
+          <li class="type-chip"><svg class="icon"><use href="#i-sparkle"/></svg>Feature Spotlight</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-layers"/></svg>Benefit Stack</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-images"/></svg>Lifestyle Story</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-grid"/></svg>A+ Claim Hero</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-crop"/></svg>Comparison Guide</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-check-circle"/></svg>3-Step Usage Guide</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-sliders"/></svg>Problem / Solution</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-eye"/></svg>Detail Callouts</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-chart"/></svg>Performance Action</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-shapes"/></svg>Feature Collage</li>
+          <li class="type-chip"><svg class="icon"><use href="#i-tag"/></svg>Marketplace Main</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 6. A+ Content -->
-    <section id="aplus-content" class="aplus light-section">
-      <div class="container split-heading dark-text reveal"><div><p class="overline">A+ CONTENT</p><h2>A+ Modules Built to Convert</h2></div><div><p>Listing Optimization AI generates high-converting A+ content using proven module layouts designed for modern Amazon shoppers. From comparison charts to benefit-driven sections and mobile-friendly visuals.</p><a class="btn btn-primary" href="/dashboard.html">Generate A+ Content <span>→</span></a></div></div>
-      <div class="container aplus-showcase reveal" aria-label="Examples of coordinated Amazon A+ content modules">
-        <figure class="aplus-module aplus-module-hero">
-          <img src="images/gallery/review-8.png" width="800" height="800" alt="Sunscreen lifestyle module showing all-day protection at the beach" loading="lazy">
-          <figcaption><span>Lifestyle hero</span><strong>Build the brand story</strong></figcaption>
-        </figure>
-        <div class="aplus-module-stack">
-          <figure class="aplus-module">
-            <img src="images/gallery/review-5.png" width="800" height="800" alt="Product comparison module highlighting formula advantages" loading="lazy">
-            <figcaption><span>Comparison</span><strong>Make benefits easy to scan</strong></figcaption>
-          </figure>
-          <figure class="aplus-module">
-            <img src="images/gallery/review-6.png" width="800" height="800" alt="Product usage module explaining when to apply sunscreen" loading="lazy">
-            <figcaption><span>Usage guide</span><strong>Turn instructions into action</strong></figcaption>
-          </figure>
+    <!-- Stats -->
+    <section class="stats" aria-label="Studio at a glance">
+      <div class="container stats-grid" id="stats-grid">
+        <article class="stat-card reveal">
+          <span class="stat-icon"><svg class="icon"><use href="#i-images"/></svg></span>
+          <strong class="stat-value" aria-hidden="true"><b data-count-to="3">3</b></strong>
+          <p class="stat-label"><span class="sr-only">3: </span>Source photos per creative project</p>
+          <ul class="stat-tags" aria-label="Accepted formats"><li>JPG</li><li>PNG</li><li>WebP</li></ul>
+        </article>
+        <article class="stat-card reveal" style="--d:120ms">
+          <span class="stat-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+          <strong class="stat-value" aria-hidden="true"><b data-count-to="11">11</b></strong>
+          <p class="stat-label"><span class="sr-only">11: </span>Controlled creative directions</p>
+          <ul class="stat-tags" aria-label="Example directions"><li>Feature</li><li>Lifestyle</li><li>+9 more</li></ul>
+        </article>
+        <article class="stat-card reveal" style="--d:240ms">
+          <span class="stat-icon"><svg class="icon"><use href="#i-expand"/></svg></span>
+          <strong class="stat-value" aria-hidden="true"><b data-count-to="2000">2000</b><span>px</span></strong>
+          <p class="stat-label"><span class="sr-only">2000 pixels: </span>High-resolution creative exports</p>
+          <ul class="stat-tags" aria-label="Export formats"><li>Square</li><li>Landscape</li><li>Portrait</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head reveal"><span class="pill-label">How it Works</span><h2>How <span class="text-gradient">Listing Optimization AI</span> Works</h2><p>Go from a raw product photo to finished Amazon creatives in four reviewable steps.</p></div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-no">1</span><h3>Upload Photos</h3><p>Add up to three product photos and pick the strongest angle.</p>
+            <div class="step-art" role="img" aria-label="Product photo upload interface"><div class="mock mock-upload"><div class="mock-file"><span class="mock-thumb"><svg class="icon"><use href="#i-upload"/></svg></span><div><strong>front-angle.webp</strong><small>1.8 MB · Primary</small></div><span class="mock-ok"><svg class="icon"><use href="#i-check"/></svg></span></div><div class="mock-bar"><i></i></div></div></div>
+          </li>
+          <li class="step reveal" style="--d:100ms">
+            <span class="step-no">2</span><h3>Approve Cutout</h3><p>Inspect the isolated product before any paid generation begins.</p>
+            <div class="step-art" role="img" aria-label="Product cutout review"><div class="mock mock-cutout"><div class="mock-checker"><i class="mock-scan"></i></div><div class="mock-row">200% review<em>Approve</em></div></div></div>
+          </li>
+          <li class="step reveal" style="--d:200ms">
+            <span class="step-no">3</span><h3>Direct Creatives</h3><p>Add verified copy and choose up to three layout directions.</p>
+            <div class="step-art" role="img" aria-label="Three selected creative concepts"><div class="mock-fan"><span data-creative="1"></span><span data-creative="4"></span><span data-creative="10"></span></div></div>
+          </li>
+          <li class="step reveal" style="--d:300ms">
+            <span class="step-no">4</span><h3>Review &amp; Export</h3><p>Check the finished set and download 2000px JPG assets.</p>
+            <div class="step-art" role="img" aria-label="Export confirmation"><div class="mock mock-export"><span class="mock-ok"><svg class="icon"><use href="#i-check"/></svg></span><strong>Ready to download</strong><span>Export JPG <svg class="icon"><use href="#i-download"/></svg></span></div></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Verified brief -->
+    <section class="brief">
+      <div class="container">
+        <div class="split reveal">
+          <div class="split-copy"><h2>Built From Your Verified Product Brief</h2><p>Bring substantiated customer needs, product benefits, and approved claims into the brief. The studio keeps that copy separate from image generation, so every final word stays exact, editable, and reviewable.</p><a class="btn btn-primary" href="/dashboard.html">Start Free <svg class="icon"><use href="#i-chevron"/></svg></a></div>
+          <div class="brief-stack" role="img" aria-label="Example of a verified product brief with three approved benefits">
+            <div class="brief-card"><span class="brief-tag">VERIFIED BRIEF</span><h3>Trail Bottle · Outdoor</h3></div>
+            <div class="brief-card"><span class="brief-tag">VERIFIED BRIEF</span><h3>Calm Candle · Home</h3></div>
+            <div class="brief-card"><span class="brief-tag"><svg class="icon"><use href="#i-check"/></svg>VERIFIED BRIEF</span><h3>Daily Hydration Serum · Skincare</h3><ul><li><svg class="icon"><use href="#i-check"/></svg>Lightweight, non-greasy formula</li><li><svg class="icon"><use href="#i-check"/></svg>Fragrance-free for daily use</li><li><svg class="icon"><use href="#i-check"/></svg>Dermatologist tested</li></ul></div>
+          </div>
+        </div>
+        <div class="creative-grid reveal" data-creatives="2,4,6,8,10,12,14" aria-label="Example listing creatives">
+          <figure class="creative creative--photo"><img src="generated-product-infographic.jpg" width="2000" height="2000" alt="Skincare serum infographic composed in the studio" loading="lazy"><span class="creative-chip">Real studio output</span></figure>
         </div>
       </div>
     </section>
 
-    <!-- 7. Variants -->
-    <section class="variants light-section">
-      <div class="container section-heading reveal"><p class="overline">VARIANT STUDIO</p><h2>Design Product Variants in Every Colour, Size, and Style</h2><p>Easily create multiple versions of your product with different colors, sizes, and styles. Generate consistent, high-quality visuals for every variation without extra design effort.</p></div>
-      <div class="variant-tabs reveal" role="tablist" aria-label="Product variant type"><button type="button" class="active" role="tab" aria-selected="true" data-variant="color">Color</button><button type="button" role="tab" aria-selected="false" data-variant="size">Size</button><button type="button" role="tab" aria-selected="false" data-variant="shape">Shape</button></div>
-      <div class="container variant-stage reveal"><div class="variant-copy"><span class="variant-kicker">CONTROLLED VARIANT EDITING</span><h3 id="variant-title">Find their perfect shade.</h3><p id="variant-copy">Explore one requested product change at a time, then compare every result with the real SKU before use.</p><a class="btn btn-dark" href="/dashboard.html">Open Variant Studio →</a></div><div class="variant-gallery" id="variant-gallery" aria-live="polite"></div></div>
-    </section>
-
-    <!-- 8. Comparison -->
-    <section class="comparison dark-section">
-      <div class="container section-heading light-text reveal"><p class="overline">THE CONTROLLED DIFFERENCE</p><h2>Creative direction with safeguards.<br>Not one magic prompt.</h2></div>
-      <div class="container compare-grid reveal">
-        <article class="compare-card typical"><div class="compare-title"><span>×</span><div><small>OPEN-ENDED GENERATION</small><h3>Fast output. Limited control.</h3></div></div><ul><li><i>×</i><div><strong>Product drift</strong><p>Unrestricted generation can change packaging, labels, proportions, and product details.</p></div></li><li><i>×</i><div><strong>Copy inside the image</strong><p>Generated text can be misspelled, omitted, or difficult to revise accurately.</p></div></li><li><i>×</i><div><strong>No review gate</strong><p>Teams can publish assets before checking product fidelity and substantiating claims.</p></div></li><li><i>×</i><div><strong>Inconsistent exports</strong><p>Dimensions, formats, and layouts often require manual cleanup after generation.</p></div></li></ul></article>
-        <article class="compare-card ours"><div class="popular-pill">THIS PLATFORM</div><div class="compare-title"><span>✓</span><div><small>LISTING OPTIMIZATION AI</small><h3>Every important step stays reviewable.</h3></div></div><ul><li><i>✓</i><div><strong>Approved product layer</strong><p>Standard infographics composite the reviewed cutout instead of redrawing the product.</p></div></li><li><i>✓</i><div><strong>Deterministic copy</strong><p>Headlines, benefits, callouts, and labels are rendered from the text you approve.</p></div></li><li><i>✓</i><div><strong>Explicit fidelity checks</strong><p>Original cutouts and generated variants each require a separate visual review.</p></div></li><li><i>✓</i><div><strong>Consistent export formats</strong><p>Create controlled square, landscape, and portrait marketplace assets.</p></div></li></ul></article>
+    <!-- A+ content -->
+    <section class="aplus" id="aplus-content">
+      <div class="container split reveal">
+        <div class="split-copy"><h2>A+ Modules Built to Convert</h2><p>Compose wide A+ style creatives with proven layouts: claim heroes, comparison guides, problem and solution stories, and feature collages, all rendered from the copy you approve.</p><a class="btn btn-primary" href="/dashboard.html">Generate A+ Content <svg class="icon"><use href="#i-chevron"/></svg></a></div>
+        <div class="aplus-stage" role="img" aria-label="Three stacked A+ content module examples">
+          <div class="aplus-mod"><span data-creative="6"></span><div class="mod-rows"><span></span><span></span></div></div>
+          <div class="aplus-mod"><span data-creative="3"></span><div class="mod-rows"><span></span><b><i></i><i></i><i></i></b><span></span></div></div>
+          <div class="aplus-mod"><span data-creative="9"></span><div class="mod-rows"><span></span><span></span><b><i></i><i></i><i></i></b><span></span><span></span></div></div>
+        </div>
       </div>
     </section>
 
-    <!-- 9. System -->
-    <section class="system light-section">
-      <div class="container section-heading reveal"><p class="overline">A REVIEWABLE SYSTEM</p><h2>Move from source photo to finished set with confidence.</h2></div>
-      <div class="container system-flow reveal"><article><span>01</span><i>↑</i><h3>Source<br>material</h3><p>Real product photography.</p></article><b>→</b><article><span>02</span><i>✓</i><h3>Verified<br>brief</h3><p>Approved facts and copy.</p></article><b>→</b><article><span>03</span><i>✦</i><h3>Controlled<br>generation</h3><p>One concept at a time.</p></article><b>→</b><article class="flow-final"><span>04</span><i>↓</i><h3>Review and<br>export</h3><p>High-resolution deliverables.</p></article></div>
-    </section>
-
-    <!-- 10. Features -->
-    <section class="feature-suite dark-section">
-      <div class="container section-heading light-text reveal"><p class="overline">ONE PLATFORM. THE FULL STACK.</p><h2>Everything you need to win on Amazon.</h2><p>From research to revenue, every workflow is connected.</p></div>
-      <div class="container feature-grid">
-        <article class="reveal"><span><img src="assets/icons/feature-1.svg" alt="" aria-hidden="true"></span><h3>Product-Locked Compositing</h3><p>Keep the approved photographed product intact in standard infographic workflows.</p></article><article class="reveal"><span><img src="assets/icons/feature-2.svg" alt="" aria-hidden="true"></span><h3>Full Creative Sets</h3><p>Create main images, lifestyle scenes, benefit infographics, and A+ modules.</p></article><article class="reveal"><span><img src="assets/icons/feature-3.svg" alt="" aria-hidden="true"></span><h3>Eleven Layout Directions</h3><p>Choose purpose-built concepts for features, comparisons, usage, and more.</p></article><article class="reveal"><span><img src="assets/icons/feature-4.svg" alt="" aria-hidden="true"></span><h3>Exact Copy Controls</h3><p>Render approved headlines, benefits, callouts, and labels deterministically.</p></article><article class="reveal"><span><img src="assets/icons/feature-5.svg" alt="" aria-hidden="true"></span><h3>Variant Studio</h3><p>Explore controlled color, size, or shape edits behind a second review gate.</p></article><article class="reveal"><span><img src="assets/icons/feature-6.svg" alt="" aria-hidden="true"></span><h3>Visual Style Controls</h3><p>Direct the scene with premium, clinical, performance, or lifestyle styling.</p></article><article class="reveal"><span><img src="assets/icons/feature-7.svg" alt="" aria-hidden="true"></span><h3>Multi-Format Output</h3><p>Compose square, landscape, and portrait assets for marketplace use.</p></article><article class="reveal"><span><img src="assets/icons/feature-8.svg" alt="" aria-hidden="true"></span><h3>Secure Provider Access</h3><p>Keep image and authentication credentials on protected server routes.</p></article>
-      </div><div class="centered"><a class="btn btn-primary" href="/dashboard.html">Start Free →</a></div>
-    </section>
-
-    <!-- 11. Pricing -->
-    <section class="pricing light-section" id="pricing">
-      <div class="container section-heading reveal"><p class="overline">SIMPLE PRICING</p><h2>Affordable plans to grow your<br>Amazon sales faster.</h2><p>Start free. Upgrade when you're ready. Cancel anytime.</p></div>
-      <div class="billing-toggle reveal" aria-label="Billing frequency"><button type="button" class="active" data-billing="monthly" aria-pressed="true">Monthly</button><button type="button" data-billing="yearly" aria-pressed="false">Yearly <span>Save 2 months</span></button></div>
-      <p class="billing-note" aria-live="polite">Flexible monthly billing</p>
-      <div class="container pricing-grid">
-        <article class="price-card reveal"><small>STARTER</small><h3>For solo sellers</h3><p>Everything you need to improve your first listings.</p><a class="btn btn-outline-dark" href="/dashboard.html">Get Started Now</a><ul><li>✓ 3 listings per month</li><li>✓ 40 AI-generated images</li><li>✓ Review & competitor analysis</li><li>✓ Main images + infographics</li><li>✓ Email support</li></ul></article>
-        <article class="price-card featured reveal"><div class="price-ribbon">MOST POPULAR</div><small>PROFESSIONAL</small><h3>For growing brands</h3><p>Scale controlled creative production across more listings.</p><a class="btn btn-primary" href="/dashboard.html">Get Started Now</a><ul><li>✓ 15 listings per month</li><li>✓ 200 AI-generated images</li><li>✓ Eleven creative directions</li><li>✓ A+ content layouts</li><li>✓ Product variant studio</li><li>✓ Priority support</li></ul></article>
-        <article class="price-card reveal"><small>ENTERPRISE</small><h3>For teams & agencies</h3><p>Volume, governance, and launch support for larger catalogs.</p><a class="btn btn-outline-dark" href="#enterprise">Contact sales</a><ul><li>✓ Custom usage limits</li><li>✓ Catalog-based volume pricing</li><li>✓ Secure provider configuration</li><li>✓ Workflow and governance review</li><li>✓ Dedicated launch support</li></ul></article>
+    <!-- Variants -->
+    <section class="variants">
+      <div class="container">
+        <div class="variants-top reveal">
+          <div class="variant-preview" id="variant-preview" aria-hidden="true"></div>
+          <div>
+            <h2>Design Product Variants in Every Colour, Size, and Shape</h2>
+            <p>Explore one requested product change at a time from your approved cutout. Every AI-edited variant goes through a separate review, so you can compare it with the real SKU before use.</p>
+            <div class="variant-controls">
+              <div class="variant-tabs" role="tablist" aria-label="Product variant type">
+                <button class="variant-tab" type="button" role="tab" aria-selected="true" data-variant="color"><svg class="icon"><use href="#i-drop"/></svg>Color</button>
+                <button class="variant-tab" type="button" role="tab" aria-selected="false" data-variant="size"><svg class="icon"><use href="#i-expand"/></svg>Size</button>
+                <button class="variant-tab" type="button" role="tab" aria-selected="false" data-variant="shape"><svg class="icon"><use href="#i-shapes"/></svg>Shape</button>
+              </div>
+              <span class="try-hint"><svg class="icon" viewBox="0 0 40 24"><use href="#i-swoosh"/></svg>Try Yourself</span>
+            </div>
+            <div class="swatches" id="variant-swatches" aria-label="Variant options"></div>
+            <p class="variant-note" id="variant-note" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="variant-grid reveal" id="variant-grid"></div>
       </div>
     </section>
 
-    <!-- 12. Enterprise -->
-    <section class="enterprise dark-section" id="enterprise">
-      <div class="container enterprise-inner reveal"><div><p class="overline">ENTERPRISE</p><h2>Need a controlled workflow for a larger catalog?</h2><p>Plan usage limits, provider configuration, governance, and rollout support around the way your team actually produces listing creative.</p><a class="btn btn-primary" href="mailto:sales@listingoptimization.ai">Talk to sales →</a></div><div class="enterprise-features"><article><span><img src="assets/icons/enterprise-1.svg" alt="" aria-hidden="true"></span><div><h3>Catalog-scale planning</h3><p>Volume options aligned to your listing roadmap.</p></div></article><article><span><img src="assets/icons/enterprise-2.svg" alt="" aria-hidden="true"></span><div><h3>Priority onboarding</h3><p>Guided setup for authentication, providers, and review gates.</p></div></article><article><span><img src="assets/icons/enterprise-3.svg" alt="" aria-hidden="true"></span><div><h3>Workflow governance</h3><p>Clear operational controls for claims, approvals, and exports.</p></div></article></div></div>
+    <!-- Comparison -->
+    <section class="compare">
+      <div class="container">
+        <div class="section-head reveal"><h2>Creative Direction With <span class="text-accent">Safeguards</span>. Not One Magic Prompt</h2></div>
+        <div class="compare-card reveal">
+          <div class="compare-typical"><h3>Open-ended Tools</h3><ul><li><svg class="icon"><use href="#i-x"/></svg>Product drift</li><li><svg class="icon"><use href="#i-x"/></svg>Garbled image text</li><li><svg class="icon"><use href="#i-x"/></svg>No review gate</li><li><svg class="icon"><use href="#i-x"/></svg>Inconsistent exports</li></ul></div>
+          <div class="compare-ours"><h3>This Platform</h3>
+            <div class="compare-cols">
+              <article><span class="icon-tile"><svg class="icon"><use href="#i-lock"/></svg></span><h4>Approved Product Layer</h4><p>Standard infographics composite your reviewed cutout instead of redrawing the product.</p></article>
+              <article><span class="icon-tile"><svg class="icon"><use href="#i-type"/></svg></span><h4>Deterministic Copy</h4><p>Headlines, benefits, callouts, and labels are rendered from the exact text you approve.</p></article>
+              <article><span class="icon-tile"><svg class="icon"><use href="#i-eye"/></svg></span><h4>Explicit Fidelity Checks</h4><p>Original cutouts and generated variants each require a separate visual review.</p></article>
+            </div>
+          </div>
+        </div>
+        <div class="flow reveal">
+          <p class="flow-kicker">Open prompt <svg class="icon"><use href="#i-arrow"/></svg> Reviewable system</p>
+          <h3>Others Hand You a Prompt. You Get a System</h3>
+          <ol class="flow-steps"><li>Source material</li><li>Verified brief</li><li>Controlled generation</li><li>Review and export</li></ol>
+        </div>
+      </div>
     </section>
 
-    <!-- 13. Video demo -->
-    <section class="video-demo light-section" id="demo">
-      <div class="container section-heading reveal"><p class="overline">PRODUCT TOUR</p><h2>See how it works in<br>just a few minutes.</h2></div>
-      <div class="container video-frame reveal" id="video-frame"><div class="video-top"><span class="brand-mark mini"><i></i><i></i><i></i></span><small>LISTING OPTIMIZATION AI · PRODUCT TOUR</small><span>03:24</span></div><div class="video-content"><div><span>FROM THIS</span><div class="plain-listing"><i class="bottle">PURE</i></div></div><b>→</b><div><span>TO THIS</span><div class="ad-card mint"><b>CLINICALLY<br>CLEAN.</b><span class="bottle">PURE</span></div></div></div><button class="play-button" type="button" aria-label="Play product tour">▶</button></div>
+    <!-- Features -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head reveal"><h2>Everything You Need to Win on Amazon</h2></div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="icon-tile"><svg class="icon"><use href="#i-lock"/></svg></span><h3>Product-Locked Compositing</h3><p>Your photographed product stays intact</p></article>
+          <article class="feature-card reveal" style="--d:60ms"><span class="icon-tile"><svg class="icon"><use href="#i-images"/></svg></span><h3>Full Creative Sets</h3><p>Main images, lifestyle scenes, infographics</p></article>
+          <article class="feature-card reveal" style="--d:120ms"><span class="icon-tile"><svg class="icon"><use href="#i-grid"/></svg></span><h3>Eleven Layout Directions</h3><p>Features, comparisons, usage, and more</p></article>
+          <article class="feature-card reveal" style="--d:180ms"><span class="icon-tile"><svg class="icon"><use href="#i-type"/></svg></span><h3>Exact Copy Controls</h3><p>Approved text, rendered deterministically</p></article>
+          <article class="feature-card reveal"><span class="icon-tile"><svg class="icon"><use href="#i-drop"/></svg></span><h3>Variant Studio</h3><p>Color, size, and shape edits with review</p></article>
+          <article class="feature-card reveal" style="--d:60ms"><span class="icon-tile"><svg class="icon"><use href="#i-sliders"/></svg></span><h3>Visual Style Controls</h3><p>Premium, clean, bold, or natural styling</p></article>
+          <article class="feature-card reveal" style="--d:120ms"><span class="icon-tile"><svg class="icon"><use href="#i-crop"/></svg></span><h3>Multi-Format Output</h3><p>Square, landscape, and portrait assets</p></article>
+          <article class="feature-card reveal" style="--d:180ms"><span class="icon-tile"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Secure Provider Access</h3><p>Credentials stay on protected server routes</p></article>
+        </div>
+        <div class="centered reveal"><a class="btn btn-primary btn-lg" href="/dashboard.html">Start Free <svg class="icon"><use href="#i-chevron"/></svg></a></div>
+      </div>
     </section>
 
-    <!-- 14. Testimonials -->
-    <section class="testimonials dark-section">
-      <div class="container section-heading light-text reveal"><p class="overline">CUSTOMER STORIES</p><h2>Trusted by 1,000+ Amazon Sellers & Agencies</h2><p>See how brands and sellers are using Listing Optimization AI to create high-converting Amazon listings.</p></div>
-      <div class="container testimonial-viewport"><div class="testimonial-track" id="testimonial-track">
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=fMJfR5qClw4" target="_blank" rel="noreferrer" aria-label="Watch Brooke Hamilton's testimonial on YouTube"><img src="images/testimonials/thumb-01.png" width="640" height="360" alt="Video thumbnail for Brooke Hamilton's testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“We are now able to split test faster for our clients. Main image generator is my favourite tool.”</div><footer><span>BH</span><div><strong>Brooke Hamilton</strong><small>Beacon Commerce · Amazon Marketing Agency</small></div></footer></article>
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=2IPuURZGJW4" target="_blank" rel="noreferrer" aria-label="Watch Cameron Murphy's testimonial on YouTube"><img src="images/testimonials/thumb-02.png" width="640" height="360" alt="Video thumbnail for Cameron Murphy's testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“Saved $2k–$4k per Amazon listing. Highly recommended—go for the one-year plan.”</div><footer><span>CM</span><div><strong>Cameron Murphy</strong><small>Krampade · 8-Figure Brand</small></div></footer></article>
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=2NneEkEwSmw" target="_blank" rel="noreferrer" aria-label="Watch Tanya Higgs' testimonial on YouTube"><img src="images/testimonials/thumb-03.png" width="640" height="360" alt="Video thumbnail for Tanya Higgs' testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“It's 3× faster than anything else. I use it for every Amazon listing. Market Intelligence is my favourite part.”</div><footer><span>TH</span><div><strong>Tanya Higgs</strong><small>Luke & Lulu · 8-Figure Brand</small></div></footer></article>
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=_vCLZcTH-V0" target="_blank" rel="noreferrer" aria-label="Watch Ashok Patel's testimonial on YouTube"><img src="images/testimonials/thumb-04.png" width="640" height="360" alt="Video thumbnail for Ashok Patel's testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“Works really well for Amazon India. I was surprised with the image quality. Really good.”</div><footer><span>AP</span><div><strong>Ashok Patel</strong><small>7-Figure Amazon Seller</small></div></footer></article>
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=T5Nz0UfEM1Y" target="_blank" rel="noreferrer" aria-label="Watch David Kohn's testimonial on YouTube"><img src="images/testimonials/thumb-05.png" width="640" height="360" alt="Video thumbnail for David Kohn's testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“I do full projects in 30 minutes now—and they are really good.”</div><footer><span>DK</span><div><strong>David Kohn</strong><small>Helps 7–8-Figure Amazon Sellers</small></div></footer></article>
-        <article><a class="testimonial-video" href="https://www.youtube.com/watch?v=bxbOHQpc82k" target="_blank" rel="noreferrer" aria-label="Watch Rowie's testimonial on YouTube"><img src="images/testimonials/thumb-06.png" width="640" height="360" alt="Video thumbnail for Rowie's testimonial" loading="lazy"><span class="video-play">▶</span><small>WATCH STORY</small></a><div class="quote">“We have successfully eliminated revisions from our process, which were really expensive.”</div><footer><span>R</span><div><strong>Rowie</strong><small>Creative Director · Amazon Agency</small></div></footer></article>
-      </div></div>
-      <div class="container testimonial-nav"><div class="avatar-dots" aria-label="Choose a testimonial"><button type="button" class="active" data-slide="0">BH</button><button type="button" data-slide="1">CM</button><button type="button" data-slide="2">TH</button><button type="button" data-slide="3">AP</button><button type="button" data-slide="4">DK</button><button type="button" data-slide="5">R</button></div><div><button id="test-prev" type="button" aria-label="Previous testimonial">←</button><button id="test-next" type="button" aria-label="Next testimonial">→</button></div></div>
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head reveal"><h2>Affordable Plans to Grow Your Amazon Sales Faster</h2><p>Start free. Upgrade when you're ready. Cancel anytime.</p></div>
+        <div class="billing-wrap reveal">
+          <div class="billing" aria-label="Billing frequency"><button type="button" class="active" data-billing="monthly" aria-pressed="true">Monthly</button><button type="button" data-billing="yearly" aria-pressed="false">Yearly</button><span class="billing-save">Save 2 months</span></div>
+          <p class="billing-note" aria-live="polite">Flexible monthly billing</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card reveal"><p class="price-name">Starter Plan</p><p class="price-tag">Start free</p><p class="price-desc">Everything you need to improve your first listings.</p><hr><h4>What's included</h4><ul class="price-list"><li><svg class="icon"><use href="#i-check-circle"/></svg>3 listings per month</li><li><svg class="icon"><use href="#i-check-circle"/></svg>40 AI-generated images</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Product cutout preparation</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Main images + infographics</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Email support</li></ul><a class="btn btn-soft btn-block" href="/dashboard.html">Choose plan</a></article>
+          <article class="price-card featured reveal" style="--d:100ms"><span class="price-badge">Most Popular</span><p class="price-name">Professional Plan</p><p class="price-tag">Scale up</p><p class="price-desc">Controlled creative production across more listings.</p><hr><h4>What's included</h4><ul class="price-list"><li><svg class="icon"><use href="#i-check-circle"/></svg>15 listings per month</li><li><svg class="icon"><use href="#i-check-circle"/></svg>200 AI-generated images</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Eleven creative directions</li><li><svg class="icon"><use href="#i-check-circle"/></svg>A+ content layouts</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Product variant studio</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Priority support</li></ul><a class="btn btn-primary btn-block" href="/dashboard.html">Choose plan</a></article>
+          <article class="price-card reveal" style="--d:200ms"><p class="price-name">Enterprise Plan</p><p class="price-tag">Custom</p><p class="price-desc">Volume, governance, and launch support for larger catalogs.</p><hr><h4>What's included</h4><ul class="price-list"><li><svg class="icon"><use href="#i-check-circle"/></svg>Custom usage limits</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Catalog-based volume pricing</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Secure provider configuration</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Workflow and governance review</li><li><svg class="icon"><use href="#i-check-circle"/></svg>Dedicated launch support</li></ul><a class="btn btn-soft btn-block" href="#enterprise">Contact sales</a></article>
+        </div>
+      </div>
     </section>
 
-    <!-- 15. Social proof -->
-    <section class="social-cta dark-section"><div class="container social-cta-inner reveal"><div class="avatar-stack"><span>BH</span><span>CM</span><span>TH</span><span>AP</span></div><h2>Move from product photo to a reviewed creative set.</h2><a class="btn btn-primary" href="/dashboard.html">Start Free →</a></div></section>
+    <!-- Enterprise -->
+    <section class="enterprise" id="enterprise">
+      <div class="container">
+        <h2 class="reveal">Need a controlled workflow for a larger catalog?</h2>
+        <p class="reveal">Plan usage limits, provider configuration, governance, and rollout support around the way your team actually produces listing creative.</p>
+        <div class="enterprise-grid">
+          <article class="reveal"><span class="icon-tile"><svg class="icon"><use href="#i-chart"/></svg></span><div><h3>Catalog-scale planning</h3><p>Volume options for your roadmap</p></div></article>
+          <article class="reveal" style="--d:100ms"><span class="icon-tile"><svg class="icon"><use href="#i-support"/></svg></span><div><h3>Priority onboarding</h3><p>Guided setup and review gates</p></div></article>
+          <article class="reveal" style="--d:200ms"><span class="icon-tile"><svg class="icon"><use href="#i-sliders"/></svg></span><div><h3>Workflow governance</h3><p>Controls for claims and approvals</p></div></article>
+        </div>
+        <div class="centered reveal"><a class="btn btn-primary btn-lg" href="mailto:sales@listingoptimization.ai">Talk to sales <svg class="icon"><use href="#i-chevron"/></svg></a></div>
+      </div>
+    </section>
 
-    <!-- 16. Struggling CTA -->
-    <section class="struggle light-section"><div class="container struggle-card reveal"><div><p class="overline">YOUR NEXT BESTSELLER STARTS HERE</p><h2>Struggling to increase Amazon sales?</h2><p>Let AI do the heavy lifting. Generate scroll-stopping images and A+ content that converts.</p><a class="btn btn-primary" href="#pricing">Get Started Free →</a></div><div class="struggle-art"><div class="orbit"><span class="product-object">NOVA<small>DAILY FORMULA</small></span><i class="orbit-stat top"><b>+27%</b> CVR</i><i class="orbit-stat bottom"><b>84h</b> saved</i></div></div></div></section>
+    <!-- Product tour -->
+    <section class="tour" id="demo">
+      <div class="container">
+        <div class="section-head reveal"><h2>See How It Works in Just a Few Minutes</h2></div>
+        <div class="tour-frame reveal" id="tour-frame">
+          <div class="tour-top"><i></i>LISTING OPTIMIZATION AI · PRODUCT TOUR</div>
+          <div class="tour-stage">
+            <figure><figcaption>FROM THIS</figcaption><span data-creative="16"></span></figure>
+            <span class="tour-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
+            <figure class="tour-after"><figcaption>TO THIS</figcaption><span data-creative="0"></span></figure>
+          </div>
+          <button class="play-button" type="button" id="tour-play"><span><svg class="icon"><use href="#i-play"/></svg></span>Play the transformation</button>
+        </div>
+      </div>
+    </section>
 
-    <!-- 17. User gallery -->
-    <section class="user-gallery light-section"><div class="container section-heading reveal"><p class="overline">MADE WITH LISTING OPTIMIZATION AI</p><h2>See what other users<br>are creating.</h2></div><div class="gallery-marquee" id="user-gallery" aria-label="User-generated Amazon listing images"></div></section>
+    <!-- Audience -->
+    <section class="audience">
+      <div class="container">
+        <div class="section-head reveal"><h2>Built for Sellers, Brands, and Agencies</h2><p>One controlled workflow, whichever way you produce listing creative.</p></div>
+        <div class="audience-grid">
+          <article class="audience-card reveal"><span class="audience-avatar"><svg class="icon"><use href="#i-store"/></svg></span><h3>Solo sellers</h3><p>Launch listing images without waiting on a designer.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Upload up to three product photos</li><li><svg class="icon"><use href="#i-check"/></svg>Pick from eleven layout directions</li><li><svg class="icon"><use href="#i-check"/></svg>Export 2000px JPG creatives</li></ul></article>
+          <article class="audience-card reveal" style="--d:100ms"><span class="audience-avatar" style="--av:linear-gradient(135deg,#8f7dff,#5a4be0)"><svg class="icon"><use href="#i-tag"/></svg></span><h3>Brands</h3><p>Keep every SKU consistent and on-message.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Brand color and visual style controls</li><li><svg class="icon"><use href="#i-check"/></svg>Exact, approved copy on every creative</li><li><svg class="icon"><use href="#i-check"/></svg>Color, size, and shape variants with review</li></ul></article>
+          <article class="audience-card reveal" style="--d:200ms"><span class="audience-avatar" style="--av:linear-gradient(135deg,#3ec7a0,#1a8f8a)"><svg class="icon"><use href="#i-users"/></svg></span><h3>Agencies</h3><p>Produce reviewable creative sets for clients faster.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Approval gates before paid generation</li><li><svg class="icon"><use href="#i-check"/></svg>Square, landscape, and portrait formats</li><li><svg class="icon"><use href="#i-check"/></svg>Verified claims stay under your control</li></ul></article>
+        </div>
+        <div class="cta-bar reveal"><span>Move from product photo to a reviewed creative set</span><a class="btn btn-primary" href="/dashboard.html">Start Free <svg class="icon"><use href="#i-chevron"/></svg></a></div>
+      </div>
+    </section>
 
-    <!-- 18. Marketplaces -->
-    <section class="marketplaces dark-section"><div class="market-map" aria-hidden="true"></div><div class="container marketplace-content reveal"><p class="world-greeting" aria-label="Hello in several languages"><span>Hello</span><span lang="hi">नमस्ते</span><span lang="de">Hallo</span><span lang="it">Ciao</span><span lang="fr">Bonjour</span><span lang="ja">こんにちは</span></p><p class="overline">GLOBAL FROM DAY ONE</p><h2>Optimize Listings for Every<br>Amazon Marketplace</h2><p>Generate localized, high-converting creative for the world's biggest Amazon markets.</p><div class="flag-row"><span>🇺🇸<small>US</small></span><span>🇬🇧<small>UK</small></span><span>🇩🇪<small>Germany</small></span><span>🇮🇹<small>Italy</small></span><span>🇪🇸<small>Spain</small></span><span>🇫🇷<small>France</small></span><span>🇯🇵<small>Japan</small></span><span>🇦🇺<small>Australia</small></span><span>🇨🇦<small>Canada</small></span><span>🇲🇽<small>Mexico</small></span><span>🇧🇷<small>Brazil</small></span><span>🇮🇳<small>India</small></span><span>🇸🇦<small>Saudi Arabia</small></span><span>🇦🇪<small>UAE</small></span><span>🇹🇷<small>Turkey</small></span></div><a class="btn btn-primary" href="/dashboard.html">Try Free →</a></div></section>
+    <!-- CTA band -->
+    <section class="cta-band">
+      <div class="container reveal"><h2>Struggling to Increase Amazon Sales?</h2><p>Let AI do the heavy lifting. Generate scroll-stopping images and A+ content from your own product photos.</p><a class="btn btn-white btn-lg" href="/dashboard.html">Get Started Free</a></div>
+    </section>
 
-    <!-- FAQ / API anchors supplement navigation -->
-    <section class="faq light-section" id="faq"><div class="container"><div class="section-heading reveal"><p class="overline">FAQs</p><h2>Everything You Need to Know</h2><p>Everything you need to know about creating Amazon listing creative with Listing Optimization AI.</p></div><div class="faq-list reveal">
-      <details open><summary>What exactly does this tool do?</summary><p>It turns an Amazon product link into customer research, competitive insights, listing images, infographics, and A+ content in one connected workflow.</p></details>
-      <details><summary>Can I try it for free?</summary><p>Yes. You can start a free trial without a credit card and explore the core creative workflow before choosing a plan.</p></details>
-      <details><summary>Do I need any design or AI experience?</summary><p>No. The guided workflow handles the research, layout, and generation steps. You provide the product and approve or refine the output.</p></details>
-      <details><summary>Can the tool replace a designer?</summary><p>It can handle a large share of routine listing production and iteration. Many teams still use designers for art direction, final brand review, and complex launches.</p></details>
-      <details><summary>Can I generate full image sets, not just one image?</summary><p>Yes. You can create main images, benefit infographics, lifestyle concepts, variant visuals, and complete A+ content modules.</p></details>
-      <details><summary>How long does it take to generate everything?</summary><p>Most first drafts are generated in minutes. Final timing depends on the number of assets, revisions, and brand approvals in your workflow.</p></details>
-      <details><summary>Will this actually help my CTR and conversion rate?</summary><p>The system is designed around proven Amazon conversion frameworks and customer insights. Results vary by product, category, traffic, offer, and execution, so we recommend validating improvements with tests.</p></details>
-      <details><summary>Will it work for my product category?</summary><p>It supports a broad range of Amazon categories by analyzing the product, reviews, competitors, and category context before generating creative.</p></details>
-      <details><summary>Do the images generated follow Amazon's rules?</summary><p>The workflow is designed with Amazon listing conventions in mind, but requirements can change by category and marketplace. Always review final assets against the current Seller Central guidelines before publishing.</p></details>
-      <details><summary>Can it analyze my Amazon reviews automatically?</summary><p>The current creative studio does not fetch review data automatically. Bring verified findings and approved customer language into the product brief so they can guide the creative without becoming unsubstantiated claims.</p></details>
-      <details><summary>How accurate are the competitive insights?</summary><p>Insights are grounded in the listing and review data available during analysis. Treat them as decision support and verify any business-critical claim against its source.</p></details>
-      <details><summary>Does this replace split testing?</summary><p>No. It helps you produce stronger hypotheses and variants faster; split testing remains the best way to confirm what wins with your actual shoppers.</p></details>
-      <details><summary>Is my data private?</summary><p>Workspace data is used to provide the service and should be handled according to the platform's privacy and security terms. Contact the team for enterprise data requirements.</p></details>
-      <details><summary>Can I collaborate with my team inside the tool?</summary><p>Yes. Team workflows support shared brands, feedback, and coordinated creative reviews, with expanded controls available for agencies and enterprises.</p></details>
-      <details><summary>Do you offer support if I get stuck?</summary><p>Yes. Support is included across plans, with priority support and a dedicated account manager available for qualifying plans.</p></details>
-    </div></div></section>
-    <span id="login" class="anchor-target"></span>
+    <!-- Gallery -->
+    <section class="gallery">
+      <div class="container">
+        <div class="section-head reveal"><h2>See What You Can Create</h2><p>Illustrative layouts for the kinds of creatives the studio composes.</p></div>
+        <div class="creative-grid reveal" data-creatives="0,1,3,5,7,9,11,13,15,2,6,10" aria-label="Example creative layouts"></div>
+      </div>
+    </section>
+
+    <!-- Marketplaces -->
+    <section class="markets">
+      <div class="market-map" aria-hidden="true"></div>
+      <div class="container reveal">
+        <p class="greeting" id="greeting" aria-label="Hello in several languages"><span>Hello</span><span lang="hi">नमस्ते</span><span lang="de">Hallo</span><span lang="it">Ciao</span><span lang="fr">Bonjour</span><span lang="ja">こんにちは</span></p>
+        <h2>Optimize Listings for Every Amazon Marketplace</h2>
+        <ul class="markets-list" aria-label="Supported marketplaces"><li>US</li><li>UK</li><li>India</li><li>Germany</li><li>Italy</li><li>Spain</li><li>France</li><li>Japan</li><li>Australia</li><li>Canada</li><li>Mexico</li><li>Brazil</li><li>Saudi Arabia</li><li>UAE</li><li>Turkey</li></ul>
+        <a class="btn btn-primary" href="/dashboard.html">Try Free <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="faq-head reveal"><span class="pill-label"><svg class="icon"><use href="#i-check-circle"/></svg>FAQs</span><h2>Everything You Need to Know</h2><p>Everything you need to know about creating Amazon listing creative with Listing Optimization AI.</p></div>
+        <div class="faq-groups reveal">
+          <details class="faq-group" open><summary>Getting Started <em>4</em><svg class="icon"><use href="#i-down"/></svg></summary><div class="faq-items">
+            <details class="faq-item" open><summary>What exactly does this tool do?</summary><p>It turns real product photos and a verified product brief into marketplace-ready listing images, infographics, A+ style modules, and reviewed product variants in one controlled workflow.</p></details>
+            <details class="faq-item"><summary>Can I try it for free?</summary><p>Yes. You can start a free trial without a credit card and explore the core creative workflow before choosing a plan.</p></details>
+            <details class="faq-item"><summary>Do I need any design or AI experience?</summary><p>No. The guided workflow handles the cutout, layout, and generation steps. You provide the product photos and brief, then approve or refine the output.</p></details>
+            <details class="faq-item"><summary>How long does it take to generate everything?</summary><p>Most first drafts are generated in minutes. Final timing depends on the number of concepts, revisions, and approvals in your workflow.</p></details>
+          </div></details>
+          <details class="faq-group"><summary>Creative Output <em>4</em><svg class="icon"><use href="#i-down"/></svg></summary><div class="faq-items">
+            <details class="faq-item"><summary>Can I generate full image sets, not just one image?</summary><p>Yes. You can create main images, benefit infographics, lifestyle concepts, variant visuals, and wide A+ style modules, up to three concepts per run.</p></details>
+            <details class="faq-item"><summary>Does the AI redraw my product?</summary><p>Not in standard infographics. The studio isolates your photographed product, you approve that cutout, and AI generates only the product-free background. Colour, size, and shape variants are a separate, opt-in generative edit that always requires your review.</p></details>
+            <details class="faq-item"><summary>Will it work for my product category?</summary><p>The studio works from your own product photos and brief, so it is not tied to one category. Choose the layout directions and visual style that suit your product.</p></details>
+            <details class="faq-item"><summary>Can the tool replace a designer?</summary><p>It can handle a large share of routine listing production and iteration. Many teams still use designers for art direction, final brand review, and complex launches.</p></details>
+          </div></details>
+          <details class="faq-group"><summary>Accuracy and Rules <em>4</em><svg class="icon"><use href="#i-down"/></svg></summary><div class="faq-items">
+            <details class="faq-item"><summary>Do the images generated follow Amazon's rules?</summary><p>The workflow is designed with Amazon listing conventions in mind, but requirements can change by category and marketplace. Always review final assets against the current Seller Central guidelines before publishing.</p></details>
+            <details class="faq-item"><summary>Can it analyze my Amazon reviews automatically?</summary><p>The current creative studio does not fetch review data automatically. Bring verified findings and approved customer language into the product brief so they can guide the creative without becoming unsubstantiated claims.</p></details>
+            <details class="faq-item"><summary>Will this actually help my CTR and conversion rate?</summary><p>The studio helps you ship clear, consistent, benefit-led creative faster. Results vary by product, category, traffic, and offer, so we recommend validating improvements with tests.</p></details>
+            <details class="faq-item"><summary>Does this replace split testing?</summary><p>No. It helps you produce stronger hypotheses and variants faster; split testing remains the best way to confirm what wins with your actual shoppers.</p></details>
+          </div></details>
+          <details class="faq-group"><summary>Privacy and Support <em>3</em><svg class="icon"><use href="#i-down"/></svg></summary><div class="faq-items">
+            <details class="faq-item"><summary>Is my data private?</summary><p>Product photos are processed to prepare your cutout and creatives and are not permanently stored by the studio. Finished images stay in your browser until you download them. Contact the team for enterprise data requirements.</p></details>
+            <details class="faq-item"><summary>Can I collaborate with my team inside the tool?</summary><p>Each account works in its own studio today. Talk to us about team and agency workflows on the Enterprise plan.</p></details>
+            <details class="faq-item"><summary>Do you offer support if I get stuck?</summary><p>Yes. Support is included across plans, with priority support available on higher plans.</p></details>
+          </div></details>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 20. Footer -->
-  <footer class="footer dark-section">
-    <div class="container footer-top"><div class="footer-brand"><a class="brand" href="#top"><img src="assets/logo_black.svg" alt="Listing Optimization AI"></a><p>The creative workspace for accurate, reviewable Amazon listing assets.</p></div><div class="footer-links"><div><h3>PLATFORM</h3><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="/dashboard.html">Creative Studio</a></div><div><h3>RESOURCES</h3><a href="#demo">Product Tour</a><a href="#faq">FAQs</a><a href="mailto:support@listingoptimization.ai">Support</a></div><div><h3>GET STARTED</h3><a href="/dashboard.html">Start Free</a><a href="#demo">Book a Demo</a><a href="/login.html">Log In</a></div></div></div>
-    <div class="container footer-bottom"><p>© 2026 Listing Optimization AI. All rights reserved.</p><div class="legal" aria-label="Legal documents"><span>Terms of Use</span><span>Cookie Policy</span><span>Privacy Policy</span></div><div class="socials"><a href="https://www.youtube.com/@amzonestep" target="_blank" rel="noreferrer" aria-label="YouTube">▶</a><a href="https://www.facebook.com/amzonestep" target="_blank" rel="noreferrer" aria-label="Facebook">f</a><a href="https://x.com/amzonestep" target="_blank" rel="noreferrer" aria-label="X">𝕏</a><a href="https://www.instagram.com/amzonestep" target="_blank" rel="noreferrer" aria-label="Instagram">◎</a><a href="https://www.linkedin.com/company/amzonestep" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a></div></div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand"><a class="brand" href="#top"><img src="assets/logo_black.svg" width="230" height="72" alt="Listing Optimization AI"></a><p>The creative workspace for accurate, reviewable Amazon listing assets.</p></div>
+        <div class="footer-col"><h3>Platform</h3><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="/dashboard.html">Creative Studio</a></div>
+        <div class="footer-col"><h3>Resources</h3><a href="#demo">Product Tour</a><a href="#faq">FAQs</a><a href="mailto:support@listingoptimization.ai">Support</a></div>
+        <div class="footer-col"><h3>Get Started</h3><a href="/dashboard.html">Start Free</a><a href="/signup.html">Sign Up</a><a href="/login.html">Log In</a></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Listing Optimization AI. All rights reserved.</p><div class="footer-legal" aria-label="Legal documents"><span>Terms of Use</span><span>Cookie Policy</span><span>Privacy Policy</span></div></div>
+    </div>
   </footer>
   <script src="script.js"></script>
 </body>
