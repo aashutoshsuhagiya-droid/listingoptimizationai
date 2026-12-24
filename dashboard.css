@@ -35,6 +35,10 @@ body.is-auth-loading { overflow: hidden; }
   background: var(--studio-bg);
 }
 
+/* Any display rule on a class outranks the browser's own [hidden] rule, which
+   left the loading overlay covering the signed-in studio. */
+[hidden] { display: none !important; }
+
 .auth-loading p {
   margin: 0;
   color: var(--studio-muted);
