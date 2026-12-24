@@ -50,6 +50,7 @@ For live OpenAI or Replicate generation, run `npm install`, copy `.env.example` 
 - Responsive desktop, tablet, and mobile layouts
 - Interactive variant studio, animated stat counters, monthly/yearly pricing toggle, product tour, and mobile menu
 - Custom local logo, inline SVG icon set, and CSS-rendered example creatives
+- Six customer video testimonials linked to YouTube, with local thumbnails in `images/testimonials/video-*.jpg`
 - Fifteen-marketplace list and a grouped 15-question accessible FAQ accordion
 - Idempotent image CLI with dry run, single-ID generation, retries, resume, validation, and offline fallback
 - Accessible landmarks, labels, reduced-motion handling, and semantic content
