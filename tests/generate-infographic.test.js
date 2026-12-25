@@ -124,7 +124,18 @@ async function run(providerResult, body) {
     assert.strictEqual(outcome.log.cause.status, status);
   }
 
-  const busy = await run(openAIError(429, { code: 'rate_limit_exceeded' }));
+  // OpenAI reports an empty prepaid balance as a 429. It must not be shown to
+  // customers as a transient "busy" error that a retry would fix.
+  const noCredits = await run(openAIError(429, {
+    code: 'credit_balance_exhausted',
+    type: 'insufficient_quota',
+    message: '429 You have no credits remaining.'
+  }));
+  assert.strictEqual(noCredits.result.statusCode, 503);
+  assert.strictEqual(noCredits.result.body.code, 'PROVIDER_CONFIGURATION_ERROR');
+  assert.strictEqual(noCredits.log.cause.code, 'credit_balance_exhausted');
+
+  const busy = await run(openAIError(429, { code: 'rate_limit_exceeded', type: 'requests' }));
   assert.strictEqual(busy.result.statusCode, 429);
   assert.strictEqual(busy.result.body.code, 'PROVIDER_RATE_LIMITED');
 

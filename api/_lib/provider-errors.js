@@ -16,15 +16,21 @@ const SERVER_CONTROLLED_PARAMETERS = new Set([
 
 const CONFIGURATION_ERROR_CODES = new Set([
   'billing_hard_limit_reached',
+  'credit_balance_exhausted',
   'insufficient_quota',
   'invalid_api_key',
   'model_not_found'
 ]);
 
+// An empty prepaid balance arrives as a 429, but with the error type
+// insufficient_quota; retrying cannot help until the account is topped up.
+const CONFIGURATION_ERROR_TYPES = new Set(['insufficient_quota']);
+
 function isOpenAIConfigurationError(error) {
   if (!error || typeof error !== 'object') return false;
   if ([401, 403, 404].includes(error.status)) return true;
   if (CONFIGURATION_ERROR_CODES.has(error.code)) return true;
+  if (CONFIGURATION_ERROR_TYPES.has(error.type)) return true;
   return error.status === 400 && SERVER_CONTROLLED_PARAMETERS.has(error.param);
 }
 
